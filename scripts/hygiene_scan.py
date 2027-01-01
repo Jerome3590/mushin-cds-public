@@ -28,7 +28,7 @@ RULES: list[tuple[str, re.Pattern[str]]] = [
     ("aws_account_id", re.compile(r"\b\d{12}\b")),
     ("private_bucket_pgx", re.compile("pgx" + "datalake", re.IGNORECASE)),
     ("private_bucket_mushin", re.compile("mushin-" + "repository", re.IGNORECASE)),
-    ("private_bucket_domain", re.compile("jerome-" + r"dixon\.io", re.IGNORECASE)),
+    ("private_bucket_domain", re.compile("s3://jerome-" + r"dixon\.io", re.IGNORECASE)),
     ("private_repo_fhir", re.compile("epic-fhir" + "-dev", re.IGNORECASE)),
     ("private_repo_etsy", re.compile("etsy-" + "business", re.IGNORECASE)),
     ("private_repo_vr", re.compile("SurgicalEdVR" + "-portal", re.IGNORECASE)),

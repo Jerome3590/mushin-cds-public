@@ -1,17 +1,19 @@
 openapi: 3.1.0
 info:
-  title: "Mushin Clinical Decision Support — Public API Contract"
+  title: "Mushin Clinical Decision Support (PGx + SMART on FHIR) API Contract"
   version: "1.0.0"
   description: >
-    Sanitized input/output contract only. Internal transformations and scoring
-    mechanisms remain encapsulated in the private core repository.
+    Sanitized input/output contract for SMART on FHIR pharmacogenomic and
+    polypharmacy clinical decision support. Proprietary interaction scoring,
+    longitudinal weighting, and EHR tenant configs remain encapsulated in the
+    private core repository.
 servers:
   - url: "https://sandbox.example.invalid"
     description: "Synthetic-only placeholder server (no production endpoints published)"
 paths:
   /v1/cds/assess:
     post:
-      summary: "Evaluate a synthetic medication list and return explainable risk summary bands."
+      summary: "Evaluate a synthetic medication regimen and return explainable risk bands."
       parameters:
         - name: X-API-Key
           in: header
@@ -25,10 +27,30 @@ paths:
           application/json:
             schema:
               type: object
-            example: {"patient_ref": "SYN-PAT-001", "medications": ["MED_A", "MED_B"]}
+              required: [patient_ref, medications, smart_fhir_launch]
+              properties:
+                patient_ref:
+                  type: string
+                  example: "SYN-PAT-001"
+                medications:
+                  type: array
+                  items:
+                    type: string
+                  example: ["MED_ALPHA", "MED_BETA", "MED_GAMMA"]
+                smart_fhir_launch:
+                  type: boolean
+                  example: true
+                what_if_replace:
+                  type: object
+                  properties:
+                    from_med:
+                      type: string
+                    to_med:
+                      type: string
+            example: {"patient_ref": "SYN-PAT-001", "medications": ["MED_ALPHA", "MED_BETA"], "smart_fhir_launch": true}
       responses:
         "200":
-          description: "Sanitized synthetic contract response"
+          description: "Sanitized synthetic CDS risk assessment response"
           headers:
             X-RateLimit-Remaining:
               schema:
@@ -48,10 +70,29 @@ paths:
                     enum: [true]
                   scenario:
                     type: string
-                    example: "polypharmacy_risk_summary"
+                    example: "polypharmacy_pgx_cds_summary"
                   records:
                     type: array
                     items:
                       type: object
+                      required: [record_id, patient_ref, smart_fhir_launch, risk_band, flagged_pairs, cpic_pgx_flag, what_if_delta, citation_status]
+                      properties:
+                        record_id:
+                          type: string
+                        patient_ref:
+                          type: string
+                        smart_fhir_launch:
+                          type: boolean
+                        risk_band:
+                          type: string
+                          enum: [low, moderate, elevated]
+                        flagged_pairs:
+                          type: integer
+                        cpic_pgx_flag:
+                          type: boolean
+                        what_if_delta:
+                          type: string
+                        citation_status:
+                          type: string
         "429":
           description: "Rate limit exceeded"

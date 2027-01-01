@@ -1,8 +1,7 @@
-"""Automated validation tests for the public repository repository."""
+"""Automated validation tests for the Mushin CDS public repository."""
 
 from __future__ import annotations
 
-import json
 from pathlib import Path
 import sys
 import pytest
@@ -25,15 +24,22 @@ def test_synthetic_fixture_is_valid_and_marked_synthetic() -> None:
     resp = load_synthetic_response()
     assert resp["status"] == "ok"
     assert resp["synthetic"] is True
-    assert resp["record_count"] >= 2
-    assert len(resp["sample_records"]) >= 2
+    assert resp["record_count"] == 3
+
+
+def test_cds_risk_bands_and_smart_fhir_contract() -> None:
+    resp = load_synthetic_response()
+    assert set(resp["risk_bands_covered"]) == {"low", "moderate", "elevated"}
+    for rec in resp["sample_records"]:
+        assert rec["smart_fhir_launch"] is True
+        assert rec["citation_status"] == "verified_synthetic"
 
 
 def test_openapi_contract_parses_cleanly() -> None:
     spec = yaml.safe_load((ROOT / "openapi.yaml").read_text(encoding="utf-8"))
     assert str(spec["openapi"]).startswith("3.")
     assert spec["info"]["title"]
-    assert spec["paths"]
+    assert "/v1/cds/assess" in spec["paths"]
 
 
 def test_validate_required_fields_rejects_missing_keys() -> None:

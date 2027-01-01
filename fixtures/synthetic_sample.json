@@ -1,27 +1,36 @@
 {
   "schema_version": "1.0.0",
   "synthetic": true,
-  "scenario": "polypharmacy_risk_summary",
+  "scenario": "polypharmacy_pgx_cds_summary",
   "records": [
     {
       "record_id": "SYN-CDS-001",
       "patient_ref": "SYN-PAT-001",
+      "smart_fhir_launch": true,
       "risk_band": "elevated",
       "flagged_pairs": 2,
+      "cpic_pgx_flag": true,
+      "what_if_delta": "elevated->moderate",
       "citation_status": "verified_synthetic"
     },
     {
       "record_id": "SYN-CDS-002",
       "patient_ref": "SYN-PAT-002",
-      "risk_band": "low",
-      "flagged_pairs": 0,
+      "smart_fhir_launch": true,
+      "risk_band": "moderate",
+      "flagged_pairs": 1,
+      "cpic_pgx_flag": true,
+      "what_if_delta": "moderate->low",
       "citation_status": "verified_synthetic"
     },
     {
       "record_id": "SYN-CDS-003",
       "patient_ref": "SYN-PAT-003",
-      "risk_band": "moderate",
-      "flagged_pairs": 1,
+      "smart_fhir_launch": true,
+      "risk_band": "low",
+      "flagged_pairs": 0,
+      "cpic_pgx_flag": false,
+      "what_if_delta": "no_change",
       "citation_status": "verified_synthetic"
     }
   ]

@@ -1,18 +1,22 @@
 # Patent & Public Disclosure Gate — `mushin-cds-public`
 
-**Current visibility posture:** **PUBLIC REPOSITORY** (signed off **2027-01-01**; strict black-box boundary enforced on all future PRs).
+**Current visibility posture:** **PUBLIC REPOSITORY** (updated **2027-01-01** with 5-stage SMART on FHIR CDS diagram, public prototype/publication links, and synthetic `/v1/cds/assess` contract).
 
-**Status note:** Signed off for public repository rollout on 2027-01-01 (proprietary scoring logic remains encapsulated in the private core repository).
+## Publicly Documented (Standards & Published Research)
 
-## Encapsulated Black Box (Must Remain Private)
+- SMART on FHIR R4 / OAuth2 PKCE launch boundary and zero-PHI client-side What-If UI patterns
+- Links to live public prototype, dissertation web defense, `pgx-analysis` companion repo, and 2026 *CTS* DOIs
+- Sanitized `/v1/cds/assess` OpenAPI contract and 100% synthetic fixture
 
-- **Core Risk Engine (proprietary clinical risk scoring engine)**
-- Production infrastructure-as-code, credentials, deployment endpoints, and raw/production datasets live exclusively in the private core repository.
+## Encapsulated Private Core (Must Remain Private)
+
+- **Core Risk Engine** (proprietary clinical risk scoring, network drug-interaction weighting, longitudinal risk models)
+- EHR tenant configurations, credentials, commercial challenge packages, production IaC, and private walkthrough recordings
 
 ## Pre-Merge Sign-Off Checklist (Required for Every Future PR)
 
-- [x] Verified that `README.md`, `openapi.yaml`, diagrams, and any demo description do **not** disclose *how* the novel technical mechanism works (protecting U.S. disclosure clocks and foreign filing rights).
-- [x] Confirmed any novel step is abstracted into a labeled black box inside the private core repository.
+- [x] Verified that `README.md`, `openapi.yaml`, diagrams, and fixtures do **not** disclose proprietary scoring formulas, EHR tenant configs, or PHI.
+- [x] Confirmed Core Risk Engine logic remains encapsulated inside the private core repository.
 - [x] Verified `python scripts/hygiene_scan.py` exited `0` with zero findings.
 - [x] Verified `pytest -q` passed on synthetic fixtures.
-- [x] Completed manual fresh-eye check on `git log --stat` before initial public rollout (inspect any newly added screenshots/recordings for background file paths, env vars, or private URLs).
+- [x] Completed manual fresh-eye check on `git log --stat` and any newly added screenshots/recordings.
