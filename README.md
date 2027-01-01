@@ -21,32 +21,33 @@ This platform integrates a standards-based **SMART on FHIR R4** launch flow with
 ## 2. High-Level Architecture & Clinical CDS Workflow
 
 ```mermaid
+%%{init: {'flowchart': {'htmlLabels': false, 'padding': 16, 'nodeSpacing': 32, 'rankSpacing': 42}}}%%
 flowchart TD
-  subgraph P1["1 · SMART on FHIR R4 Launch & Auth"]
-    A1["EHR / Sandbox Launcher<br/>(Patient Context)"] --> A2["OAuth2 / PKCE Gate<br/>(Scoped Read-Only FHIR R4)"]
-    A2 --> A3["API Gateway<br/>(Rate Limiting & Strict CORS)"]
+  subgraph P1["1. SMART on FHIR Launch"]
+    A1["EHR / Sandbox Launcher\nPatient context"] --> A2["OAuth2 / PKCE Gate\nRead-only FHIR R4"]
+    A2 --> A3["API Gateway\nRate limit & CORS"]
   end
 
-  subgraph P2["2 · Clinical Medication & PGx Context"]
-    A3 --> B1["Active Medication List &<br/>CPIC PGx Phenotype Context"]
-    B1 --> B2["Zero-PHI Browser Controls<br/>(Longitudinal Presets & Date Offsets)"]
+  subgraph P2["2. Medication & PGx Context"]
+    A3 --> B1["Active Meds & CPIC\nPGx phenotype context"]
+    B1 --> B2["Zero-PHI Browser UI\nPresets & date offsets"]
   end
 
-  subgraph P3["3 · Black-Box Core Risk Engine (Private Core)"]
-    B2 --> C1["Proprietary CDS Risk Engine<br/>(network interaction scoring,<br/>longitudinal weighting & clinical ranking)"]
+  subgraph P3["3. Private Core Risk Engine"]
+    B2 --> C1["CDS Risk Engine\nPrivate scoring & weights"]
   end
 
-  subgraph P4["4 · Explainable Point-of-Care CDS Output"]
-    C1 --> D1["Risk Summary Band<br/>(Low / Moderate / Elevated)"]
-    C1 --> D2["Care-Continuity What-If<br/>(Replace / Swap Medication Delta)"]
-    C1 --> D3["Verbatim Citation Drawer<br/>(Traceable Evidence Excerpts)"]
+  subgraph P4["4. Explainable CDS Output"]
+    C1 --> D1["Risk Summary Band\nLow / Moderate / Elevated"]
+    C1 --> D2["Care-Continuity What-If\nReplace / swap delta"]
+    C1 --> D3["Verbatim Citations\nTraceable excerpts"]
   end
 
-  subgraph P5["5 · Live Prototypes, Publications & QA"]
-    D1 --> E1["Published Prototypes &<br/>2026 CTS Research"]
+  subgraph P5["5. Prototypes & QA"]
+    D1 --> E1["Live Prototypes &\n2026 CTS Publications"]
     D2 --> E1
     D3 --> E1
-    E1 --> E2["OpenAPI Contract Validation<br/>+ Hygiene Gate (pytest)"]
+    E1 --> E2["OpenAPI Validation\n+ pytest hygiene gate"]
   end
 
   style P1 fill:#eef4ff,stroke:#3b5b92
