@@ -1,6 +1,6 @@
 openapi: 3.1.0
 info:
-  title: "Mushin Clinical Decision Support — Public Showcase API Contract"
+  title: "Mushin Clinical Decision Support — Public API Contract"
   version: "1.0.0"
   description: >
     Sanitized input/output contract only. Internal transformations and scoring

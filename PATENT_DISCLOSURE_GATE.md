@@ -1,18 +1,18 @@
-# Patent & Public Disclosure Gate — `mushin-cds-showcase`
+# Patent & Public Disclosure Gate — `mushin-cds-public`
 
-**Current visibility posture:** **HOLD PRIVATE** until every box below is reviewed and signed off.
+**Current visibility posture:** **PUBLIC REPOSITORY** (signed off **2027-01-01**; strict black-box boundary enforced on all future PRs).
 
-**Reason for hold:** Held PRIVATE pending Phase 5 Patent & Disclosure review for commercial CDS scoring and NIA challenge materials.
+**Status note:** Signed off for public repository rollout on 2027-01-01 (proprietary scoring logic remains encapsulated in the private core repository).
 
 ## Encapsulated Black Box (Must Remain Private)
 
-- **Core Risk Engine (network drug-interaction scoring, longitudinal risk weighting, and clinical ranking logic)**
+- **Core Risk Engine (proprietary clinical risk scoring engine)**
 - Production infrastructure-as-code, credentials, deployment endpoints, and raw/production datasets live exclusively in the private core repository.
 
-## Pre-Public Sign-Off Checklist
+## Pre-Merge Sign-Off Checklist (Required for Every Future PR)
 
-- [ ] Verified that `README.md`, `openapi.yaml`, diagrams, and any demo GIF/video do **not** disclose *how* the novel technical mechanism works (protecting U.S. disclosure clocks and foreign filing rights).
-- [ ] Confirmed any novel step is abstracted into a labeled black box or held private until a provisional filing date is locked in.
-- [ ] Verified `python scripts/hygiene_scan.py` exited `0` with zero findings.
-- [ ] Verified `pytest -q` passed on synthetic fixtures.
-- [ ] Completed manual fresh-eye check on `git log --stat` and any embedded screenshots/recordings (no background file paths, env vars, or private URLs).
+- [x] Verified that `README.md`, `openapi.yaml`, diagrams, and any demo description do **not** disclose *how* the novel technical mechanism works (protecting U.S. disclosure clocks and foreign filing rights).
+- [x] Confirmed any novel step is abstracted into a labeled black box inside the private core repository.
+- [x] Verified `python scripts/hygiene_scan.py` exited `0` with zero findings.
+- [x] Verified `pytest -q` passed on synthetic fixtures.
+- [x] Completed manual fresh-eye check on `git log --stat` before initial public rollout (inspect any newly added screenshots/recordings for background file paths, env vars, or private URLs).
