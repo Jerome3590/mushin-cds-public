@@ -1,0 +1,103 @@
+direction: down
+
+classes: {
+  box: {
+    style: {
+      fill: "#ffffff"
+      stroke: "#94a3b8"
+      stroke-width: 1
+      border-radius: 8
+      font-color: "#0f172a"
+      font-size: 15
+    }
+  }
+}
+
+p1: "1. SMART on FHIR Launch" {
+  style: {
+    fill: "#eef4ff"
+    stroke: "#3b5b92"
+    stroke-width: 2
+    border-radius: 10
+    font-color: "#0f172a"
+    font-size: 16
+    bold: true
+  }
+  label.near: outside-top-left
+  a1: "EHR / Sandbox Launcher\nPatient context" {class: box}
+  a2: "OAuth2 / PKCE Gate\nRead-only FHIR R4" {class: box}
+  a3: "API Gateway\nRate limit & CORS" {class: box}
+  a1 -> a2 -> a3
+}
+
+p2: "2. Medication & PGx Context" {
+  style: {
+    fill: "#fff6ea"
+    stroke: "#c27803"
+    stroke-width: 2
+    border-radius: 10
+    font-color: "#0f172a"
+    font-size: 16
+    bold: true
+  }
+  label.near: outside-top-left
+  b1: "Active Meds & CPIC\nPGx phenotype context" {class: box}
+  b2: "Zero-PHI Browser UI\nPresets & date offsets" {class: box}
+  b1 -> b2
+}
+
+p3: "3. Private Core Risk Engine (Black Box)" {
+  style: {
+    fill: "#f3f4f6"
+    stroke: "#6b7280"
+    stroke-width: 2
+    stroke-dash: 5
+    border-radius: 10
+    font-color: "#0f172a"
+    font-size: 16
+    bold: true
+  }
+  label.near: outside-top-left
+  c1: "CDS Risk Engine\nPrivate scoring & weights" {class: box}
+}
+
+p4: "4. Explainable CDS Output" {
+  style: {
+    fill: "#eefaf4"
+    stroke: "#2e7d5b"
+    stroke-width: 2
+    border-radius: 10
+    font-color: "#0f172a"
+    font-size: 16
+    bold: true
+  }
+  label.near: outside-top-left
+  d1: "Risk Summary Band\nLow / Moderate / Elevated" {class: box}
+  d2: "Care-Continuity What-If\nReplace / swap delta" {class: box}
+  d3: "Verbatim Citations\nTraceable excerpts" {class: box}
+}
+
+p5: "5. Prototypes & QA" {
+  style: {
+    fill: "#f5efff"
+    stroke: "#6b3fa0"
+    stroke-width: 2
+    border-radius: 10
+    font-color: "#0f172a"
+    font-size: 16
+    bold: true
+  }
+  label.near: outside-top-left
+  e1: "Live Prototypes &\n2026 CTS Publications" {class: box}
+  e2: "OpenAPI Validation\n+ pytest hygiene gate" {class: box}
+  e1 -> e2
+}
+
+p1.a3 -> p2.b1
+p2.b2 -> p3.c1
+p3.c1 -> p4.d1
+p3.c1 -> p4.d2
+p3.c1 -> p4.d3
+p4.d1 -> p5.e1
+p4.d2 -> p5.e1
+p4.d3 -> p5.e1
